@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>N-audio Control - Quick Start Guide</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="assets/docs.css">
+<style>
+@page { size: A4; margin: 0; background: #2a2b2d; }
+.page { width: 210mm; height: 297mm; padding: 13mm 17mm 0; position: relative; overflow: hidden; break-after: page;
+         font-size: 10pt; line-height: 1.48; }
+.page:last-child { break-after: auto; }
+@media screen { body { background: #1f2021; padding: 8mm 0; } .page { margin: 0 auto 8mm; background: var(--paper);
+  box-shadow: 0 0 0 1px #3a3b3d; } }
+.runhead { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px solid var(--rule);
+            padding-bottom: 2mm; font-size: 7.2pt; }
+.runhead .r { font: italic 400 8.8pt var(--serif); letter-spacing: 0; text-transform: none; }
+.title { margin: 11mm 0 6mm; }
+.title h1 { font: 400 34pt/1.02 var(--serif); letter-spacing: -.01em; }
+.title .subt { font: italic 400 17pt/1.2 var(--serif); color: #cfcdc5; margin: 1mm 0 0; }
+.title hr { width: 18mm; height: 2px; border: 0; background: var(--accent); margin: 4mm 0 0; }
+.lede { font-size: 10.6pt; line-height: 1.5; margin-bottom: 6mm; max-width: 160mm; }
+.sec { display: grid; grid-template-columns: 9mm 1fr; column-gap: 2mm; margin-bottom: 2.6mm; border-top: 1px solid var(--rule); padding-top: 2.4mm; }
+.sec > .no { font: 400 19pt/1 var(--serif); color: var(--accent); }
+.sec h2 { font: 400 13.5pt/1.2 var(--serif); margin: .3mm 0 1.2mm; }
+.sec p, .sec li { font-size: 9.2pt; line-height: 1.45; }
+.sec ol.steps { margin-top: 1mm; }
+.sec ol.steps > li { padding: .7mm 0 .7mm 1.9em; }
+.sec ol.steps > li::before { font-size: 1.2em; top: .4mm; }
+.fields { margin: 0; }
+.setup { display: grid; grid-template-columns: 100mm 1fr; gap: 5mm; align-items: start; margin: 2mm 0 2.5mm; }
+.setup .fig { margin: 0; width: 100mm !important; }
+.fields td { font-size: 8.2pt; padding: .9mm 2mm .9mm 0; }
+.fig { margin: 2mm 0 2.5mm; }
+ol.legend { font-size: 7.8pt; grid-template-columns: repeat(4, 1fr); gap: .2mm 4mm; }
+.trouble { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0 6mm; border-top: 1px solid var(--ink-2); padding-top: 2.6mm; margin-top: 3mm; }
+.trouble h3 { font: 600 9.4pt/1.3 var(--serif); margin: 0 0 1mm; }
+.trouble p { font: 8.4pt/1.45 var(--sans); margin: 0; }
+.foot { position: absolute; left: 17mm; right: 17mm; bottom: 9mm; display: flex; justify-content: space-between; gap: 6mm;
+         font: 7.6pt/1.4 var(--sans); color: var(--ink-2); border-top: 1px solid var(--rule); padding-top: 2mm; }
+</style>
+</head>
+<body>
+
+<section class="page">
+  <div class="runhead"><span>N-audio Control &middot; Quick start</span><span class="r">Version 0.1.0 for macOS</span></div>
+  <div class="title">
+    <h1>N-audio Control</h1>
+    <p class="subt">Quick start</p>
+    <hr>
+  </div>
+
+  <p class="lede">N-audio Control switches the amplifiers and cabinets of an N-audio 8X7 or 4X4 from your Mac, with or
+  without the FX-Loop extension. It runs as a standalone app and as a plugin in your DAW, and it keeps 99 named presets for
+  each model. It sends MIDI to the switcher and does not process audio.</p>
+
+  <div class="sec"><div class="no">1</div><div>
+    <h2>Install</h2>
+    <ol class="steps">
+      <li>Open <b>N-audio-Control-0.1.0.dmg</b> and double-click <b>Install N-audio Control.pkg</b>.</li>
+      <li>Follow the installer. On the <b>Customize</b> step all parts are selected: the Application and the CLAP, VST3,
+      Audio Unit and AAX plugins. Untick the ones you do not need.</li>
+      <li>Restart your DAW, or let it rescan its plugins.</li>
+    </ol>
+  </div></div>
+
+  <div class="sec"><div class="no">2</div><div>
+    <h2>Connect the switcher</h2>
+    <p>Connect a MIDI output of your MIDI interface to the MIDI IN of the 8X7 or 4X4, and switch the unit on. The switcher
+    only receives MIDI, so no cable back to the computer is needed.</p>
+  </div></div>
+
+  <div class="sec"><div class="no">3</div><div>
+    <h2>Set the port and channel</h2>
+    <p>Start N-audio Control from the Applications folder and click <span class="k">SETUP</span>, the blue key on the PRESETS unit (the
+    lower unit).</p>
+    <div class="setup"><figure class="fig " style="width:100mm">
+<div class="fig__canvas">
+<svg viewBox="0 0 1000.0 432.0" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The SETUP dialog"><image href="img/ov-setup-ov.png" x="0" y="0.0" width="1000.0" height="432.0"/></svg>
+</div>
+</figure>
+    <table class="tbl fields">
+      <tr><td class="lead" style="width:25mm">Output port</td><td>The MIDI interface the switcher is connected to. Click
+      <span class="k">REFRESH</span> if you plugged it in after the app started.</td></tr>
+      <tr><td class="lead">MIDI channel</td><td>The channel the switcher listens on: 1&ndash;16 on the 8X7, 1&ndash;9 on the 4X4.</td></tr>
+      <tr><td class="lead">Model</td><td>8X7 or 4X4.</td></tr>
+      <tr><td class="lead">FX-Loop extension</td><td>Tick it if you have the 8CH or 4CH FX-Loop unit. Its panel appears above the switcher.</td></tr>
+      <tr><td class="lead">DONE</td><td>Closes SETUP. Each change takes effect and is saved as you make it.</td></tr>
+    </table></div>
+    <p>The bottom line of the display now shows the port and channel, for example <span class="disp">IAC Driver Bus 1&nbsp; CH 1</span>.
+    <span class="disp">NO MIDI PORT</span> there means that no port is selected or that the selected port is not connected. Port, channel and
+    the FX-Loop setting are kept for each model and are shared by the app and every plugin window.</p>
+  </div></div>
+
+  <div class="foot"><span>N-audio Control 0.1.0 &middot; hillsidestudio.io</span><span>1 / 2</span></div>
+</section>
+
+<section class="page">
+  <div class="runhead"><span>N-audio Control &middot; Quick start</span><span class="r">Switching, presets, the plugin</span></div>
+
+  <div class="sec" style="border-top:0; margin-top:3mm"><div class="no">4</div><div>
+    <h2>Choose a cabinet, then an amplifier</h2>
+    <figure class="fig " style="width:176mm">
+<div class="fig__canvas">
+<svg viewBox="0 0 1200.0 379.5" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The 8X7 switcher and the PRESETS unit"><image href="img/8x7-qsg.png" x="0" y="47.7" width="1200.0" height="284.0"/><path d="M714.0,36.5 L714.0,174.7" stroke="#141415" stroke-width="3.75" stroke-linecap="round" fill="none" opacity=".7"/><path d="M714.0,36.5 L714.0,174.7" stroke="#e8e6df" stroke-width="1.36" fill="none"/><circle cx="714.0" cy="174.7" r="2.86" fill="#e8e6df" stroke="#141415" stroke-width="1.36"/><path d="M396.8,36.5 L396.8,174.9" stroke="#141415" stroke-width="3.75" stroke-linecap="round" fill="none" opacity=".7"/><path d="M396.8,36.5 L396.8,174.9" stroke="#e8e6df" stroke-width="1.36" fill="none"/><circle cx="396.8" cy="174.9" r="2.86" fill="#e8e6df" stroke="#141415" stroke-width="1.36"/><path d="M663.8,36.5 L663.8,174.7" stroke="#141415" stroke-width="3.75" stroke-linecap="round" fill="none" opacity=".7"/><path d="M663.8,36.5 L663.8,174.7" stroke="#e8e6df" stroke-width="1.36" fill="none"/><circle cx="663.8" cy="174.7" r="2.86" fill="#e8e6df" stroke="#141415" stroke-width="1.36"/><path d="M274.5,36.5 L264.0,175.1" stroke="#141415" stroke-width="3.75" stroke-linecap="round" fill="none" opacity=".7"/><path d="M274.5,36.5 L264.0,175.1" stroke="#e8e6df" stroke-width="1.36" fill="none"/><circle cx="264.0" cy="175.1" r="2.86" fill="#e8e6df" stroke="#141415" stroke-width="1.36"/><path d="M242.5,36.5 L242.5,153.2" stroke="#141415" stroke-width="3.75" stroke-linecap="round" fill="none" opacity=".7"/><path d="M242.5,36.5 L242.5,153.2" stroke="#e8e6df" stroke-width="1.36" fill="none"/><circle cx="242.5" cy="153.2" r="2.86" fill="#e8e6df" stroke="#141415" stroke-width="1.36"/><path d="M354.5,36.5 L354.5,95.1" stroke="#141415" stroke-width="3.75" stroke-linecap="round" fill="none" opacity=".7"/><path d="M354.5,36.5 L354.5,95.1" stroke="#e8e6df" stroke-width="1.36" fill="none"/><circle cx="354.5" cy="95.1" r="2.86" fill="#e8e6df" stroke="#141415" stroke-width="1.36"/><path d="M564.8,343.0 L564.8,206.3" stroke="#141415" stroke-width="3.75" stroke-linecap="round" fill="none" opacity=".7"/><path d="M564.8,343.0 L564.8,206.3" stroke="#e8e6df" stroke-width="1.36" fill="none"/><circle cx="564.8" cy="206.3" r="2.86" fill="#e8e6df" stroke="#141415" stroke-width="1.36"/><path d="M350.3,343.0 L350.3,305.4" stroke="#141415" stroke-width="3.75" stroke-linecap="round" fill="none" opacity=".7"/><path d="M350.3,343.0 L350.3,305.4" stroke="#e8e6df" stroke-width="1.36" fill="none"/><circle cx="350.3" cy="305.4" r="2.86" fill="#e8e6df" stroke="#141415" stroke-width="1.36"/><path d="M707.7,343.0 L707.7,286.3" stroke="#141415" stroke-width="3.75" stroke-linecap="round" fill="none" opacity=".7"/><path d="M707.7,343.0 L707.7,286.3" stroke="#e8e6df" stroke-width="1.36" fill="none"/><circle cx="707.7" cy="286.3" r="2.86" fill="#e8e6df" stroke="#141415" stroke-width="1.36"/><path d="M821.5,343.0 L821.5,286.7" stroke="#141415" stroke-width="3.75" stroke-linecap="round" fill="none" opacity=".7"/><path d="M821.5,343.0 L821.5,286.7" stroke="#e8e6df" stroke-width="1.36" fill="none"/><circle cx="821.5" cy="286.7" r="2.86" fill="#e8e6df" stroke="#141415" stroke-width="1.36"/><path d="M859.7,343.0 L859.7,286.7" stroke="#141415" stroke-width="3.75" stroke-linecap="round" fill="none" opacity=".7"/><path d="M859.7,343.0 L859.7,286.7" stroke="#e8e6df" stroke-width="1.36" fill="none"/><circle cx="859.7" cy="286.7" r="2.86" fill="#e8e6df" stroke="#141415" stroke-width="1.36"/><path d="M907.5,343.0 L907.5,286.7" stroke="#141415" stroke-width="3.75" stroke-linecap="round" fill="none" opacity=".7"/><path d="M907.5,343.0 L907.5,286.7" stroke="#e8e6df" stroke-width="1.36" fill="none"/><circle cx="907.5" cy="286.7" r="2.86" fill="#e8e6df" stroke="#141415" stroke-width="1.36"/><circle cx="714.0" cy="23.9" r="12.61" fill="#212224" stroke="#e8e6df" stroke-width="1.77"/><text x="714.0" y="29.8" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-weight="500" font-size="17.05" text-anchor="middle" fill="#e8e6df">1</text><circle cx="396.8" cy="23.9" r="12.61" fill="#212224" stroke="#e8e6df" stroke-width="1.77"/><text x="396.8" y="29.8" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-weight="500" font-size="17.05" text-anchor="middle" fill="#e8e6df">2</text><circle cx="663.8" cy="23.9" r="12.61" fill="#212224" stroke="#e8e6df" stroke-width="1.77"/><text x="663.8" y="29.8" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-weight="500" font-size="17.05" text-anchor="middle" fill="#e8e6df">3</text><circle cx="274.5" cy="23.9" r="12.61" fill="#212224" stroke="#e8e6df" stroke-width="1.77"/><text x="274.5" y="29.8" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-weight="500" font-size="17.05" text-anchor="middle" fill="#e8e6df">4</text><circle cx="242.5" cy="23.9" r="12.61" fill="#212224" stroke="#e8e6df" stroke-width="1.77"/><text x="242.5" y="29.8" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-weight="500" font-size="17.05" text-anchor="middle" fill="#e8e6df">5</text><circle cx="354.5" cy="23.9" r="12.61" fill="#212224" stroke="#e8e6df" stroke-width="1.77"/><text x="354.5" y="29.8" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-weight="500" font-size="17.05" text-anchor="middle" fill="#e8e6df">6</text><circle cx="564.8" cy="355.6" r="12.61" fill="#212224" stroke="#e8e6df" stroke-width="1.77"/><text x="564.8" y="361.6" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-weight="500" font-size="17.05" text-anchor="middle" fill="#e8e6df">7</text><circle cx="350.3" cy="355.6" r="12.61" fill="#212224" stroke="#e8e6df" stroke-width="1.77"/><text x="350.3" y="361.6" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-weight="500" font-size="17.05" text-anchor="middle" fill="#e8e6df">8</text><circle cx="707.7" cy="355.6" r="12.61" fill="#212224" stroke="#e8e6df" stroke-width="1.77"/><text x="707.7" y="361.6" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-weight="500" font-size="17.05" text-anchor="middle" fill="#e8e6df">9</text><circle cx="821.5" cy="355.6" r="12.61" fill="#212224" stroke="#e8e6df" stroke-width="1.77"/><text x="821.5" y="361.6" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-weight="500" font-size="17.05" text-anchor="middle" fill="#e8e6df">10</text><circle cx="859.7" cy="355.6" r="12.61" fill="#212224" stroke="#e8e6df" stroke-width="1.77"/><text x="859.7" y="361.6" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-weight="500" font-size="17.05" text-anchor="middle" fill="#e8e6df">11</text><circle cx="907.5" cy="355.6" r="12.61" fill="#212224" stroke="#e8e6df" stroke-width="1.77"/><text x="907.5" y="361.6" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-weight="500" font-size="17.05" text-anchor="middle" fill="#e8e6df">12</text></svg>
+</div>
+<ol class="legend">
+<li><span class="ring">1</span><span>Cabinet keys</span></li>
+<li><span class="ring">2</span><span>Amplifier keys</span></li>
+<li><span class="ring">3</span><span>POWER ATT.</span></li>
+<li><span class="ring">4</span><span>MUTE</span></li>
+<li><span class="ring">5</span><span>MIDI LED: lights when a message goes out</span></li>
+<li><span class="ring">6</span><span>Name tape: double-click to rename</span></li>
+<li><span class="ring">7</span><span>Tick box: amp or cabinet connected</span></li>
+<li><span class="ring">8</span><span>Display: preset, name, routing, port</span></li>
+<li><span class="ring">9</span><span>PREV and NEXT preset</span></li>
+<li><span class="ring">10</span><span>STORE the current routing</span></li>
+<li><span class="ring">11</span><span>LIST of the 99 presets</span></li>
+<li><span class="ring">12</span><span>SETUP</span></li>
+</ol>
+</figure>
+    <ul style="margin-top:1.5mm">
+      <li>Click a cabinet key <span class="ring ring--inline">1</span>: the cabinet is selected and sent at once. Then click an amplifier key <span class="ring ring--inline">2</span>.
+      An amplifier needs a cabinet. <span class="k">MUTE</span> <span class="ring ring--inline">4</span> clears both, so choose a cabinet again before the next amplifier.</li>
+      <li>Untick <span class="ring ring--inline">7</span> the amplifiers and cabinets that are not connected. Their keys go dark and do nothing.</li>
+      <li>After the start the display reads <span class="disp">NOT SENT</span>. Nothing is sent until you click a key or choose a preset.</li>
+      <li>Shift-click a second or third cabinet to run cabinets in parallel. The switcher takes a parallel routing only as a
+      preset stored on the unit: store it, then follow Program to unit (see the manual).</li>
+    </ul>
+  </div></div>
+
+  <div class="sec"><div class="no">5</div><div>
+    <h2>Store and recall presets</h2>
+    <ol class="steps">
+      <li>Choose a slot from P01 to P99 with <span class="k">PREV</span> and <span class="k">NEXT</span>, the <kbd>&larr;</kbd> and <kbd>&rarr;</kbd> keys,
+      or <span class="k">LIST</span>. A click on the display and <kbd>&#8984;L</kbd> also open the list.</li>
+      <li>Set the routing: a cabinet, an amplifier, and the attenuator if you use it.</li>
+      <li>Click <span class="k">STORE</span> or press <kbd>&#8984;S</kbd>, type a name of up to 24 characters and click <b>Store</b>.</li>
+    </ol>
+    <p>Choosing a stored preset sends its routing. If you change the routing of a stored preset, EDITED lights in amber,
+    and before you move to another slot the app asks whether to save the change. The 8X7 and the 4X4 each have their own 99
+    presets.</p>
+  </div></div>
+
+  <div class="sec"><div class="no">6</div><div>
+    <h2>Use it in your DAW</h2>
+    <p>Insert N-audio Control (CLAP, VST3, Audio Unit or AAX) on any mono or stereo track and open its window. It shows the same
+    panel. The plugin passes the audio through unchanged and sends MIDI to the port chosen in SETUP, so no MIDI routing is
+    needed in the DAW. The session stores the model and the preset slot; opening the session sends nothing. The app and all plugin
+    windows share the presets, names and settings.</p>
+  </div></div>
+
+  <div class="trouble">
+    <div><h3>The switcher does not respond</h3><p>The display must show your port, not <span class="disp">NO MIDI PORT</span>, and the MIDI
+    channel must match the unit. A message that could not be sent shows <span class="disp disp--warn">NOT SENT</span> in amber for 2.5 seconds.</p></div>
+    <div><h3>A click does nothing</h3><p>When the app refuses a click, the display says why for 2.5 seconds in place of the
+    routing, for example <span class="disp">Select a cabinet first</span>.</p></div>
+    <div><h3>The plugin is missing</h3><p>Rescan the plugins in your DAW, or restart it. Audio Unit and AAX hosts list the
+    plugin under the maker name hillsidestudio.io.</p></div>
+  </div>
+
+  <div class="foot"><span>The User Manual (manual.pdf) has the details. Questions and bug reports: github.com/aftec1570/N-audio-Control/issues</span><span>2 / 2</span></div>
+</section>
+
+</body>
+</html>

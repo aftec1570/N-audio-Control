@@ -1,0 +1,14 @@
+# Installers are published as GitHub Release assets, never committed.
+*.pkg
+*.dmg
+*.zip
+*.exe
+*.msi
+*.AppImage
+*.deb
+*.rpm
+# Build trees and local junk
+build/
+dist/
+.DS_Store
+*.tmp

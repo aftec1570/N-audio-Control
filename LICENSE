@@ -1,0 +1,53 @@
+N-audio Control Licence (free gift)
+===================================
+
+N-audio Control (c) 2026 hillsidestudio.io, the "Licensor". N-audio Control is
+a free gift from hillsidestudio.io. It is licensed, not sold.
+
+1. Free licence
+
+   You may install and use N-audio Control free of charge on computers you own
+   or control.
+
+2. Free redistribution, no sale
+
+   You may pass on N-audio Control to others, free of charge, as long as you
+   give them the complete, unmodified installer or disk image as you received
+   it, with this licence. N-audio Control itself may not be sold, rented or
+   offered for payment, alone or bundled with anything that is. If you pass on
+   a modified copy, you may not present it as N-audio Control or as made by
+   hillsidestudio.io. Without the Licensor's prior written permission, nothing
+   from N-audio Control may be used in a commercial product or service. Ask
+   through the Issues page of the N-audio Control GitHub repository,
+   https://github.com/aftec1570/N-audio-Control/issues.
+
+3. No reverse engineering
+
+   You may not reverse engineer, decompile, or extract embedded data from
+   N-audio Control, except where the law expressly allows it.
+
+4. No warranty
+
+   N-audio Control is provided "as is", without warranty of any kind. To the
+   extent the law allows, the Licensor is not liable for any loss or damage
+   arising from its use.
+
+5. End of the licence
+
+   This licence ends automatically if you break its terms. When the licence
+   ends, you must uninstall N-audio Control.
+
+6. Third-party software
+
+   Bundled fonts and libraries keep their own open licences; their notices are
+   in the NOTICES.txt file on the disk image and inside the app.
+
+7. Contact
+
+   hillsidestudio.io. Questions and requests: the Issues page of the
+   N-audio Control GitHub repository,
+   https://github.com/aftec1570/N-audio-Control/issues.
+
+---------------------------------------------------------------------------
+The documentation in this repository (docs/) uses the JetBrains Mono font,
+under the SIL Open Font License 1.1; see docs/assets/fonts/.
