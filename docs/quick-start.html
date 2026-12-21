@@ -15,11 +15,11 @@
 .runhead { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px solid var(--rule);
             padding-bottom: 2mm; font-size: 7.2pt; }
 .runhead .r { font: italic 400 8.8pt var(--serif); letter-spacing: 0; text-transform: none; }
-.title { margin: 11mm 0 6mm; }
+.title { margin: 8mm 0 4.5mm; }
 .title h1 { font: 400 34pt/1.02 var(--serif); letter-spacing: -.01em; }
 .title .subt { font: italic 400 17pt/1.2 var(--serif); color: #cfcdc5; margin: 1mm 0 0; }
 .title hr { width: 18mm; height: 2px; border: 0; background: var(--accent); margin: 4mm 0 0; }
-.lede { font-size: 10.6pt; line-height: 1.5; margin-bottom: 6mm; max-width: 160mm; }
+.lede { font-size: 10.6pt; line-height: 1.5; margin-bottom: 4.5mm; max-width: 160mm; }
 .sec { display: grid; grid-template-columns: 9mm 1fr; column-gap: 2mm; margin-bottom: 2.6mm; border-top: 1px solid var(--rule); padding-top: 2.4mm; }
 .sec > .no { font: 400 19pt/1 var(--serif); color: var(--accent); }
 .sec h2 { font: 400 13.5pt/1.2 var(--serif); margin: .3mm 0 1.2mm; }
@@ -28,8 +28,8 @@
 .sec ol.steps > li { padding: .7mm 0 .7mm 1.9em; }
 .sec ol.steps > li::before { font-size: 1.2em; top: .4mm; }
 .fields { margin: 0; }
-.setup { display: grid; grid-template-columns: 100mm 1fr; gap: 5mm; align-items: start; margin: 2mm 0 2.5mm; }
-.setup .fig { margin: 0; width: 100mm !important; }
+.setup { display: grid; grid-template-columns: 92mm 1fr; gap: 5mm; align-items: start; margin: 2mm 0 2.5mm; }
+.setup .fig { margin: 0; width: 92mm !important; }
 .fields td { font-size: 8.2pt; padding: .9mm 2mm .9mm 0; }
 .fig { margin: 2mm 0 2.5mm; }
 ol.legend { font-size: 7.8pt; grid-template-columns: repeat(4, 1fr); gap: .2mm 4mm; }
@@ -43,23 +43,26 @@ ol.legend { font-size: 7.8pt; grid-template-columns: repeat(4, 1fr); gap: .2mm 4
 <body>
 
 <section class="page">
-  <div class="runhead"><span>N-audio Control &middot; Quick start</span><span class="r">Version 0.1.0 for macOS</span></div>
+  <div class="runhead"><span>N-audio Control &middot; Quick start</span><span class="r">Version 0.1.0 for macOS and Windows</span></div>
   <div class="title">
     <h1>N-audio Control</h1>
     <p class="subt">Quick start</p>
     <hr>
   </div>
 
-  <p class="lede">N-audio Control switches the amplifiers and cabinets of an N-audio 8X7 or 4X4 from your Mac, with or
-  without the FX-Loop extension. It runs as a standalone app and as a plugin in your DAW, and it keeps 99 named presets for
+  <p class="lede">N-audio Control switches the amplifiers and cabinets of an N-audio 8X7 or 4X4 from your Mac or Windows PC,
+  with or without the FX-Loop extension. It runs as a standalone app and as a plugin in your DAW, and it keeps 99 named presets for
   each model. It sends MIDI to the switcher and does not process audio.</p>
 
   <div class="sec"><div class="no">1</div><div>
     <h2>Install</h2>
     <ol class="steps">
-      <li>Open <b>N-audio-Control-0.1.0.dmg</b> and double-click <b>Install N-audio Control.pkg</b>.</li>
-      <li>Follow the installer. On the <b>Customize</b> step all parts are selected: the Application and the CLAP, VST3,
-      Audio Unit and AAX plugins. Untick the ones you do not need.</li>
+      <li><b>macOS 11 or later:</b> open <b>N-audio-Control-0.1.0.dmg</b> and double-click <b>Install N-audio Control.pkg</b>.
+      On the <b>Customize</b> step all parts are selected: the Application and the CLAP, VST3, Audio Unit and AAX plugins.
+      Untick the ones you do not need.</li>
+      <li><b>Windows 10 or 11, 64-bit:</b> run <b>N-audio-Control-0.1.0-Windows-x64-Setup.exe</b> (also offered in a zip).
+      It is not code-signed: if SmartScreen shows <b>Windows protected your PC</b>, click <b>More info</b>, then <b>Run anyway</b>.
+      Parts: the program and the VST3 and CLAP plugins (no AAX or Audio Unit on Windows).</li>
       <li>Restart your DAW, or let it rescan its plugins.</li>
     </ol>
   </div></div>
@@ -72,24 +75,28 @@ ol.legend { font-size: 7.8pt; grid-template-columns: repeat(4, 1fr); gap: .2mm 4
 
   <div class="sec"><div class="no">3</div><div>
     <h2>Set the port and channel</h2>
-    <p>Start N-audio Control from the Applications folder and click <span class="k">SETUP</span>, the blue key on the PRESETS unit (the
+    <p>Start N-audio Control from the Applications folder or the Start menu and click <span class="k">SETUP</span>, the blue key on the PRESETS unit (the
     lower unit).</p>
-    <div class="setup"><figure class="fig " style="width:100mm">
+    <div class="setup"><figure class="fig " style="width:92mm">
 <div class="fig__canvas">
-<svg viewBox="0 0 1000.0 432.0" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The SETUP dialog"><image href="img/ov-setup-ov.png" x="0" y="0.0" width="1000.0" height="432.0"/></svg>
+<svg viewBox="0 0 1000.0 453.0" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The SETUP dialog"><image href="img/ov-setup-ov.png" x="0" y="0.0" width="1000.0" height="453.0"/></svg>
 </div>
 </figure>
     <table class="tbl fields">
-      <tr><td class="lead" style="width:25mm">Output port</td><td>The MIDI interface the switcher is connected to. Click
-      <span class="k">REFRESH</span> if you plugged it in after the app started.</td></tr>
+      <tr><td class="lead" style="width:25mm">Output port</td><td>The MIDI interface of the switcher. <span class="k">REFRESH</span> reads
+      the list again.</td></tr>
       <tr><td class="lead">MIDI channel</td><td>The channel the switcher listens on: 1&ndash;16 on the 8X7, 1&ndash;9 on the 4X4.</td></tr>
       <tr><td class="lead">Model</td><td>8X7 or 4X4.</td></tr>
-      <tr><td class="lead">FX-Loop extension</td><td>Tick it if you have the 8CH or 4CH FX-Loop unit. Its panel appears above the switcher.</td></tr>
-      <tr><td class="lead">DONE</td><td>Closes SETUP. Each change takes effect and is saved as you make it.</td></tr>
+      <tr><td class="lead">FX-Loop extension</td><td>Tick it if you have the 8CH or 4CH FX-Loop unit.</td></tr>
+      <tr><td class="lead">DONE</td><td>Closes SETUP. Changes are saved at once.</td></tr>
     </table></div>
     <p>The bottom line of the display now shows the port and channel, for example <span class="disp">IAC Driver Bus 1&nbsp; CH 1</span>.
     <span class="disp">NO MIDI PORT</span> there means that no port is selected or that the selected port is not connected. Port, channel and
     the FX-Loop setting are kept for each model and are shared by the app and every plugin window.</p>
+    <p><b>Update notice.</b> When a newer version is out, an amber lamp and
+    <span class="disp disp--warn">N-AUDIO CONTROL x.y.z AVAILABLE&nbsp; DOWNLOAD&nbsp; x</span> appear on the switcher&rsquo;s top strip. A click opens the
+    release page on GitHub; <b>x</b> hides it for that version. The check is one anonymous request to api.github.com at most
+    once a day. Untick <b>Check for updates</b> in SETUP to switch it off.</p>
   </div></div>
 
   <div class="foot"><span>N-audio Control 0.1.0 &middot; hillsidestudio.io</span><span>1 / 2</span></div>
@@ -133,9 +140,9 @@ ol.legend { font-size: 7.8pt; grid-template-columns: repeat(4, 1fr); gap: .2mm 4
     <h2>Store and recall presets</h2>
     <ol class="steps">
       <li>Choose a slot from P01 to P99 with <span class="k">PREV</span> and <span class="k">NEXT</span>, the <kbd>&larr;</kbd> and <kbd>&rarr;</kbd> keys,
-      or <span class="k">LIST</span>. A click on the display and <kbd>&#8984;L</kbd> also open the list.</li>
+      or <span class="k">LIST</span>. A click on the display and <kbd>&#8984;L</kbd> (Windows: <kbd>Ctrl+L</kbd>) also open the list.</li>
       <li>Set the routing: a cabinet, an amplifier, and the attenuator if you use it.</li>
-      <li>Click <span class="k">STORE</span> or press <kbd>&#8984;S</kbd>, type a name of up to 24 characters and click <b>Store</b>.</li>
+      <li>Click <span class="k">STORE</span> or press <kbd>&#8984;S</kbd> (<kbd>Ctrl+S</kbd>), type a name of up to 24 characters and click <b>Store</b>.</li>
     </ol>
     <p>Choosing a stored preset sends its routing. If you change the routing of a stored preset, EDITED lights in amber,
     and before you move to another slot the app asks whether to save the change. The 8X7 and the 4X4 each have their own 99
@@ -144,7 +151,7 @@ ol.legend { font-size: 7.8pt; grid-template-columns: repeat(4, 1fr); gap: .2mm 4
 
   <div class="sec"><div class="no">6</div><div>
     <h2>Use it in your DAW</h2>
-    <p>Insert N-audio Control (CLAP, VST3, Audio Unit or AAX) on any mono or stereo track and open its window. It shows the same
+    <p>Insert N-audio Control (CLAP or VST3; on macOS also Audio Unit or AAX) on any mono or stereo track and open its window. It shows the same
     panel. The plugin passes the audio through unchanged and sends MIDI to the port chosen in SETUP, so no MIDI routing is
     needed in the DAW. The session stores the model and the preset slot; opening the session sends nothing. The app and all plugin
     windows share the presets, names and settings.</p>

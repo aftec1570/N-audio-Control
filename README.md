@@ -1,8 +1,8 @@
 # N-audio Control
 
-N-audio Control switches the amplifiers and cabinets of an N-audio 8X7 or 4X4 from your Mac, with or without the
-8CH or 4CH FX-Loop extension. It runs as a standalone app and as a CLAP, VST3, Audio Unit or AAX plugin. It is free
-software from hillsidestudio.io.
+N-audio Control switches the amplifiers and cabinets of an N-audio 8X7 or 4X4 from your Mac or Windows PC, with or
+without the 8CH or 4CH FX-Loop extension. It runs as a standalone app and as a plugin: CLAP, VST3, Audio Unit or AAX
+on macOS, CLAP or VST3 on Windows. It is free software from hillsidestudio.io.
 
 ![N-audio Control: the 8X7 with the 8CH FX-Loop unit and the PRESETS unit](docs/img/8x7-fx.png)
 
@@ -24,6 +24,8 @@ sends the MIDI messages to the switcher. A PRESETS unit below the switcher keeps
   them there.
 - When the app refuses an action or cannot send, the display says why for 2.5 seconds.
 - Starting the app, switching the model or opening a DAW session sends nothing.
+- When a newer version is released, a notice with a download link appears on the switcher. The check can be switched
+  off in SETUP; the User Manual lists exactly what it sends.
 
 ## Download
 
@@ -32,17 +34,19 @@ The current version is on the [Releases page](../../releases/latest).
 | Platform | Download | Status |
 |---|---|---|
 | macOS 11 or later (Apple silicon and Intel) | `N-audio-Control-<version>.dmg`, which holds `Install N-audio Control.pkg` | available |
-| Windows | | coming |
+| Windows 10 or 11, 64-bit (x64) | `N-audio-Control-<version>-Windows-x64-Setup.exe`, also in a zip with `Read Me First.txt` | available |
 
-The macOS installer and disk image are signed and notarized.
+The macOS installer and disk image are signed and notarized. The Windows installer is not code-signed: if SmartScreen
+shows "Windows protected your PC", click **More info**, then **Run anyway**.
 
 ## Requirements
 
-- macOS 11 Big Sur or later, on a Mac with Apple silicon or an Intel processor
+- macOS 11 Big Sur or later, on a Mac with Apple silicon or an Intel processor, or Windows 10 or 11, 64-bit (x64)
 - An N-audio 8X7 or 4X4, and a MIDI interface with its output connected to the switcher's MIDI IN
-- For the plugin: a host for CLAP, VST3 or Audio Unit effects, or Pro Tools (AAX)
+- For the plugin: on macOS a host for CLAP, VST3 or Audio Unit effects, or Pro Tools (AAX); on Windows a host for
+  CLAP or VST3 effects (there is no AAX or Audio Unit version for Windows)
 
-## Install
+## Install on macOS
 
 1. Download the `.dmg` from the [Releases page](../../releases/latest) and open it.
 2. Double-click **Install N-audio Control.pkg** and follow the installer. On the **Customize** step, untick the parts
@@ -61,6 +65,23 @@ The macOS installer and disk image are signed and notarized.
 
 To uninstall, delete the parts from the folders above. The User Manual gives the details and the `pkgutil --forget`
 commands.
+
+## Install on Windows
+
+1. Download the Setup file (or the zip) from the [Releases page](../../releases/latest) and run it. Windows asks for
+   administrator rights.
+2. Accept the licence and choose the parts; all are selected:
+
+   | Part | Installed to |
+   |---|---|
+   | Program | `C:\Program Files\N-audio Control`, with a Start menu shortcut |
+   | VST3 | `C:\Program Files\Common Files\VST3` |
+   | CLAP | `C:\Program Files\Common Files\CLAP` |
+
+3. Start **N-audio Control** from the Start menu, click **SETUP** and choose the MIDI output port and channel.
+4. Restart your DAW, or rescan its plugins, to use the plugin.
+
+To uninstall, use **Settings > Apps > Installed apps**. Presets and settings stay in `%APPDATA%\N-audio Control`.
 
 ## Documentation
 
@@ -81,7 +102,7 @@ N-audio Control is free. In short:
 - It comes without any warranty.
 
 The full text is in [LICENSE](LICENSE). The licences of the open-source fonts and libraries in the app are in
-`NOTICES.txt` on the disk image and inside the app.
+`NOTICES.txt` on the disk image and inside the app (macOS) or in the program folder (Windows).
 
 ## Trademarks
 
