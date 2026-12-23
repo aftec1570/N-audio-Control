@@ -104,7 +104,7 @@
     <hr class="cover__rule">
   </div>
   <div class="cover__hero"><img src="img/8x7-fx.png" alt="N-audio Control: the 8X7 with the FX-Loop unit and the PRESETS unit"></div>
-  <div class="cover__foot"><span>hillsidestudio.io</span><span>Version 0.1.0 &middot; December 2026</span></div>
+  <div class="cover__foot"><span>hillsidestudio.io</span><span>Version 0.2.0 &middot; December 2026</span></div>
 </header>
 
 <section class="contents" id="contents">
@@ -119,10 +119,10 @@
 <li><span class="contents__k">7</span><a href="#fxmodels">The FX-Loop extension and the 4X4</a><span class="contents__pg">15</span></li>
 <li><span class="contents__k">8</span><a href="#setup">SETUP</a><span class="contents__pg">16</span></li>
 <li><span class="contents__k">9</span><a href="#plugin">The plugin in a DAW</a><span class="contents__pg">17</span></li>
-<li><span class="contents__k">10</span><a href="#messages">Messages and troubleshooting</a><span class="contents__pg">18</span></li>
-<li><span class="contents__k">11</span><a href="#keys">Keyboard, mouse and files</a><span class="contents__pg">20</span></li>
-<li><span class="contents__k">12</span><a href="#midi">MIDI implementation</a><span class="contents__pg">21</span></li>
-<li><span class="contents__k">13</span><a href="#legal">Licence, trademarks and contact</a><span class="contents__pg">22</span></li>
+<li><span class="contents__k">10</span><a href="#messages">Messages and troubleshooting</a><span class="contents__pg">19</span></li>
+<li><span class="contents__k">11</span><a href="#keys">Keyboard, mouse and files</a><span class="contents__pg">21</span></li>
+<li><span class="contents__k">12</span><a href="#midi">MIDI implementation</a><span class="contents__pg">22</span></li>
+<li><span class="contents__k">13</span><a href="#legal">Licence, trademarks and contact</a><span class="contents__pg">23</span></li>
   </ol>
   <div class="note"><p class="note__label">Conventions</p>
   <p>Keys on the panel are set as <span class="k">STORE</span>, text on the display as <span class="disp">NOT SENT</span>, and computer keys as
@@ -156,14 +156,22 @@ and imported, and the app asks before unsaved changes to a preset are lost.</p>
 <tr><td class="lead">Plugin hosts</td><td>macOS: a host for CLAP, VST3 or Audio Unit effects, or Pro Tools for AAX.<br>Windows: a host for CLAP or VST3 effects. There is no AAX or Audio Unit version for Windows.</td></tr>
 <tr><td class="lead">Hardware</td><td>An N-audio 8X7 or 4X4, and a MIDI interface with its output connected to the switcher's MIDI IN</td></tr>
 </table>
-<p>Version 0.1.0 runs on macOS and Windows. Both show the same panel, and preset files have the same format on both
+<p>Version 0.2.0 runs on macOS and Windows. Both show the same panel, and preset files have the same format on both
 systems, so a bank exported on one can be imported on the other.</p>
+<div class="note"><p class="note__label">New in version 0.2.0</p>
+<ul>
+<li>Only one N-audio Control window is active at a time: the app or one plugin window, in any host. The others show
+<span class="disp">ALREADY OPEN</span> and send nothing; a click on their display makes them the active one (section 9).</li>
+<li>Much less processor time and memory while the window is idle, a faster reopen of the plugin window, and smoother resizing.</li>
+<li>Safer saving when the app quits and when Windows logs off or shuts down. The Windows installer can update while the app
+runs. A file that another program holds for a moment is no longer reported as damaged.</li>
+</ul></div>
 </section>
 
 <section class="chapter" id="install"><header class="chapter__head"><p class="kicker">Section 2</p><h2>Installation</h2></header>
 <h3>Install on macOS</h3>
 <ol class="steps">
-<li>Download <b>N-audio-Control-0.1.0.dmg</b> from the Releases page of the N-audio Control GitHub repository and open
+<li>Download <b>N-audio-Control-0.2.0.dmg</b> from the Releases page of the N-audio Control GitHub repository and open
 it. It holds <b>Install N-audio Control.pkg</b> and <b>NOTICES.txt</b>, the licences of the open-source parts.</li>
 <li>Double-click <b>Install N-audio Control.pkg</b>. The installer and the disk image are signed and notarized.</li>
 <li>Read and accept the licence. On the <b>Customize</b> step all parts are selected; untick the ones you do not need.</li>
@@ -195,7 +203,7 @@ export</a>).</li>
 <li>Rescan the plugins in your DAW.</li>
 </ol>
 <h3>Install on Windows</h3>
-<p>The Releases page offers <b>N-audio-Control-0.1.0-Windows-x64-Setup.exe</b>, and the same installer in a zip file
+<p>The Releases page offers <b>N-audio-Control-0.2.0-Windows-x64-Setup.exe</b>, and the same installer in a zip file
 together with <b>Read Me First.txt</b>. Use either. Windows 10 or 11, 64-bit, is required.</p>
 <ol class="steps">
 <li>Run the Setup file. It needs administrator rights, and Windows asks for them.</li>
@@ -204,6 +212,8 @@ together with <b>Read Me First.txt</b>. Use either. Windows 10 or 11, 64-bit, is
 <li>Read and accept the licence. On the components page all three parts are selected; untick the ones you do not need.</li>
 <li>Click <b>Install</b>, then <b>Finish</b>. Restart your DAW, or rescan its plugins, so that it finds the new plugins.</li>
 </ol>
+<p>To update, run the new Setup file over the old version; presets and settings are kept. If the N-audio Control program is
+running, Setup offers to close it and does not start it again afterwards. Quit your DAW before you update the plugins.</p>
 <table class="tbl">
 <tr><th style="width:26mm">Part</th><th>Installed to</th></tr>
 <tr><td class="lead">Program</td><td><code>C:&#92;Program Files&#92;N-audio Control&#92;N-audio Control.exe</code><br><span class="sub">The standalone program, with a Start menu shortcut <b>N-audio Control</b>.</span></td></tr>
@@ -257,6 +267,8 @@ used again without any action.</p></div><figure class="fig " style="width:38mm">
 On Windows only one program at a time can open a port. N-audio Control opens it only while it sends, so its windows share it,
 but a program that keeps it open, such as a DAW with that port switched on as a MIDI output, blocks it. Switch the port off
 there.</td></tr>
+<tr><td><span class="disp disp--warn">NO PORT: NOT ACTIVE</span></td><td>Another N-audio Control window is the active one. This window
+opens no port and sends nothing. See <a href="#oneactive">One active window at a time</a>.</td></tr>
 <tr><td>The port line in amber</td><td>The last message could not be sent. It returns to normal after the next message that is sent.</td></tr>
 </table>
 <p>Messages are sent only when you act on the panel. If one cannot be sent, the panel still changes, so you can prepare presets
@@ -342,7 +354,8 @@ for the flat view, a plain front view without the lid. Names can be edited only 
 </figure>
 <p>The window keeps its proportions. To change its size:</p>
 <ul>
-<li>drag the grip in the bottom right corner, to any size from 60 % to 250 % that fits on the screen;</li>
+<li>drag the grip in the bottom right corner, to any size from 60 % to 250 % that fits on the screen. While you drag, the
+panel follows at once and is drawn sharp when you let go;</li>
 <li>click the grip, or right-click (Control-click) an empty part of the panel, and choose 75, 100, 125, 150 or 200 % from the size menu;</li>
 <li>or choose a size under <b>Size</b> in SETUP.</li>
 </ul>
@@ -355,8 +368,11 @@ for the flat view, a plain front view without the lid. Names can be edited only 
 <p>Sizes that do not fit on the screen are dimmed. The size is remembered. When a dialog is larger than the window, as SETUP
 is at 75 %, the window grows while the dialog is open and returns to its size afterwards. If it cannot grow, the dialog
 scrolls.</p>
-<p>The standalone window remembers its position. Closing the window quits the app. Only one copy of the standalone app runs at
-a time: starting it again brings the open window to the front.</p>
+<p>If the screen changes, for example when the window moves to a smaller monitor or the resolution or scaling changes, the
+window shrinks to fit. On a larger screen it returns to the size you chose.</p>
+<p>The standalone window remembers its position. Closing the window quits the app; the position, model and slot are saved,
+also when Windows logs off or shuts down. Only one copy of the standalone app runs at a time: starting it again brings the
+open window to the front.</p>
 </div></div>
 <h3 id="update">Update notice</h3>
 <p>When a newer version of N-audio Control is released, the top strip of the switcher shows an amber lamp and the line
@@ -660,10 +676,45 @@ are shared with the app.</p>
 files (see <a href="#files">Settings and files</a>), not in the session.</li>
 <li>Opening a session sends nothing. The panel starts in the <span class="disp">NOT SENT</span> state on the stored slot; choose the preset to send it.</li>
 </ul>
-<h3>Several instances</h3>
-<p>Several plugin windows and the standalone app can run at the same time. Each has its own current slot; all of them share
-the presets, names, tick boxes and settings, and a change in one appears in the others within about half a second. They share
-the MIDI port, so none of them blocks the others.</p>
+<h3 id="oneactive">One active window at a time</h3>
+<p>The standalone app and the plugin can be open at the same time, in one host or in several, and all of them share the
+presets, names, tick boxes and settings: a change in one appears in the others within about half a second. Each has its own
+current slot. Only one of them, however, is <i>active</i>: it opens the MIDI port and sends. Every other window is
+<i>passive</i> and shows <span class="disp">ALREADY OPEN</span> on its display, with where the active one is:</p>
+<table class="tbl">
+<tr><th style="width:52mm">The second line shows</th><th>The active window is</th></tr>
+<tr><td><span class="disp disp--warn">IN REAPER</span></td><td>a plugin in another host. The line names that host.</td></tr>
+<tr><td><span class="disp disp--warn">ON ANOTHER TRACK</span></td><td>another plugin instance in the same host.</td></tr>
+<tr><td><span class="disp disp--warn">IN THE STANDALONE</span></td><td>the standalone app.</td></tr>
+</table>
+<div class="pair"><figure class="fig " style="width:84mm">
+<div class="fig__canvas">
+<svg viewBox="0 0 444.0 78.0" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ALREADY OPEN IN REAPER on the display"><image href="img/8x7-passive-display.png" x="0" y="0.0" width="444.0" height="78.0"/></svg>
+</div>
+<figcaption><span class="fig__label">Figure 23</span>A passive window. The active one is a plugin in REAPER.</figcaption>
+</figure><figure class="fig " style="width:61mm">
+<div class="fig__canvas">
+<svg viewBox="0 0 318.0 77.0" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ALREADY OPEN IN THE STANDALONE on the display"><image href="img/4x4-passive-display.png" x="0" y="0.0" width="318.0" height="77.0"/></svg>
+</div>
+<figcaption><span class="fig__label">Figure 24</span>The same on the 4X4. The active one is the standalone app.</figcaption>
+</figure></div>
+<p>A passive window shows no lit amplifier or cabinet, and its port line reads <span class="disp disp--warn">NO PORT: NOT ACTIVE</span>. Its keys,
+tick boxes, name tapes and SETUP do nothing; the size menu, the grip, About and the update notice still work, and the plugin
+passes audio as always. The message stays for as long as the window is passive.</p>
+<ul>
+<li><b>Taking over.</b> Click the display of the passive window. It becomes the active one at once: it opens the port and
+starts in the <span class="disp">NOT SENT</span> state, so nothing is sent until you click a key or choose a preset. The window that was
+active turns passive and names the new one, and nothing more is sent from it. To switch back, click the display of that window.</li>
+<li><b>When the active one goes away.</b> When the active window is removed from its track, its host or the app quits, or it
+crashes, a passive window that is open becomes active by itself within half a second. A passive plugin whose window is
+closed becomes active the next time you open it.</li>
+<li>A plugin instance becomes active only when you first open its window. Instances whose windows you never opened, and a
+host that scans plugins, never open the port.</li>
+<li>Some hosts keep a removed plugin alive: Ableton Live keeps it for undo, and Pro Tools keeps the plugins of inactive
+tracks. Such an instance can stay the active one although you cannot see it. The other windows then show
+<span class="disp">ALREADY OPEN</span>; click the display of the one you want to use.</li>
+<li>This applies to all N-audio Control windows of one user account on one computer, whatever the format and the host.</li>
+</ul>
 <h3>Window size and keys in a host</h3>
 <ul>
 <li>The grip and the size menu ask the host to resize the plugin window. If the host refuses, the size stays. In hosts that
@@ -686,12 +737,12 @@ line is shortened in the middle with two dots.</p>
 <div class="fig__canvas">
 <svg viewBox="0 0 444.0 78.0" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A message on the display"><image href="img/8x7-msg-cab-display.png" x="0" y="0.0" width="444.0" height="78.0"/></svg>
 </div>
-<figcaption><span class="fig__label">Figure 23</span>An amplifier key clicked after MUTE, with no cabinet selected.</figcaption>
+<figcaption><span class="fig__label">Figure 25</span>An amplifier key clicked after MUTE, with no cabinet selected.</figcaption>
 </figure><figure class="fig " style="width:84mm">
 <div class="fig__canvas">
 <svg viewBox="0 0 444.0 78.0" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="NOT SENT in amber on the display"><image href="img/8x7-msg-notsent-display.png" x="0" y="0.0" width="444.0" height="78.0"/></svg>
 </div>
-<figcaption><span class="fig__label">Figure 24</span>A preset recalled with no MIDI port: NOT SENT in amber.</figcaption>
+<figcaption><span class="fig__label">Figure 26</span>A preset recalled with no MIDI port: NOT SENT in amber.</figcaption>
 </figure></div>
 <table class="tbl">
 <tr><th style="width:52mm">The display shows</th><th style="width:58mm">Meaning</th><th>What to do</th></tr>
@@ -707,6 +758,7 @@ line is shortened in the middle with two dots.</p>
 <tr><td><span class="disp disp--warn">NO MIDI PORT</span></td><td>The port chosen in SETUP could not be opened.</td><td>Connect the interface, click REFRESH and choose the port again.</td></tr>
 <tr><td><span class="disp disp--warn">PORT BUSY</span></td><td>Another program holds the port. On Windows, see <a href="#winports">The port line</a>; not expected on macOS.</td><td>Switch the port off in the other program, or quit it.</td></tr>
 <tr><td><span class="disp disp--warn">NOT SAVED</span></td><td>Settings, presets or an export could not be written. A notice gives the reason.</td><td>Check the free disk space and the permissions of the folder (see <a href="#files">Settings and files</a>).</td></tr>
+<tr><td><span class="disp">ALREADY OPEN</span><br><span class="disp disp--warn">IN &lt;HOST&gt;</span></td><td>Another N-audio Control window is the active one. This window sends nothing. The message stays while it is passive.</td><td>Use the active window, or click this display to take over (<a href="#oneactive">section 9</a>).</td></tr>
 <tr><td><span class="disp disp--warn">PRESET FILE DAMAGED</span><br><span class="disp disp--warn">SETTINGS FILE DAMAGED</span></td><td>A file could not be read. A notice names the copy that was kept.</td><td>Import an exported bank, or set the settings again.</td></tr>
 </table>
 <h3>Troubleshooting</h3>
@@ -718,6 +770,11 @@ cable runs from the output of the interface to the input of the unit.</td></tr>
 <tr><td><span class="disp disp--warn">NOT SENT</span> on each click</td><td>No port is selected, or it is not connected. Choose the port in SETUP. A port that was renamed must
 be chosen again, because ports are found by their exact name.</td></tr>
 <tr><td><span class="disp">NOT SENT</span> after the start</td><td>This is normal after the start, a model switch or opening a session. Click a key or choose a preset.</td></tr>
+<tr><td><span class="disp">ALREADY OPEN</span> on the display</td><td>The app or another plugin window is the active one; the second line says where. Close it, or click
+this display to make this window the active one. Nothing is lost: presets and settings are shared.</td></tr>
+<tr><td><span class="disp">ALREADY OPEN</span>, but no other window is open</td><td>The active instance may be one that your host keeps hidden,
+for example a deleted plugin that Ableton Live keeps for undo, or a plugin on an inactive track in Pro Tools. Click the
+display to take over.</td></tr>
 <tr><td class="lead">A key is dark and does nothing</td><td>Its tick box is unticked. Tick it.</td></tr>
 <tr><td class="lead">Two or three cabinets do not switch</td><td>The switcher plays parallel cabinets only from a preset stored on the unit. Use Program to unit.</td></tr>
 <tr><td class="lead">The plugin is not in the host</td><td>Install the format your host uses, then rescan the plugins or restart the host. Audio Unit and AAX hosts list it under hillsidestudio.io. On Windows there is only CLAP and VST3.</td></tr>
@@ -737,6 +794,9 @@ Give your system and its version, your host and what the display shows.</p>
 <li><span class="disp disp--warn">PORT BUSY</span> on Windows has not yet been tested with a real USB MIDI interface.</li>
 <li>On Windows, moving the window between monitors with different scaling (per-monitor DPI) has not been tested on real
 hardware with several monitors.</li>
+<li>An instance stays the active one until it is removed or another window takes over, also while its window is closed. In
+Pro Tools, which shows one plugin window at a time, a newly opened window can therefore show <span class="disp">ALREADY OPEN</span>
+although the window of the active instance is closed. Click the display to take over.</li>
 <li>The 4X4 and the FX-Loop extensions (8CH and 4CH) follow the N-audio manuals, but have not been tested with the hardware.</li>
 </ul>
 </section>
@@ -749,7 +809,7 @@ hardware with several monitors.</li>
 <tr><td>Shift-click a cabinet key</td><td>Adds a parallel cabinet, up to three.</td></tr>
 <tr><td>Hold MUTE for 1 second</td><td>Program to unit for the current preset.</td></tr>
 <tr><td>Double-click a name tape</td><td>Edits the name (tilted view only).</td></tr>
-<tr><td>Click the display</td><td>The preset list.</td></tr>
+<tr><td>Click the display</td><td>The preset list, or a takeover (section 9).</td></tr>
 <tr><td>Click the grip, or right-click (Control-click) an empty part of the panel</td><td>The size menu. Drag the grip to resize.</td></tr>
 <tr><td><kbd>&larr;</kbd> <kbd>&rarr;</kbd></td><td>Previous or next slot, when no dialog is open.</td></tr>
 <tr><td><kbd>&#8984;S</kbd></td><td>STORE. In a host, use the panel key.</td></tr>

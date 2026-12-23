@@ -43,7 +43,7 @@ ol.legend { font-size: 7.8pt; grid-template-columns: repeat(4, 1fr); gap: .2mm 4
 <body>
 
 <section class="page">
-  <div class="runhead"><span>N-audio Control &middot; Quick start</span><span class="r">Version 0.1.0 for macOS and Windows</span></div>
+  <div class="runhead"><span>N-audio Control &middot; Quick start</span><span class="r">Version 0.2.0 for macOS and Windows</span></div>
   <div class="title">
     <h1>N-audio Control</h1>
     <p class="subt">Quick start</p>
@@ -57,10 +57,10 @@ ol.legend { font-size: 7.8pt; grid-template-columns: repeat(4, 1fr); gap: .2mm 4
   <div class="sec"><div class="no">1</div><div>
     <h2>Install</h2>
     <ol class="steps">
-      <li><b>macOS 11 or later:</b> open <b>N-audio-Control-0.1.0.dmg</b> and double-click <b>Install N-audio Control.pkg</b>.
+      <li><b>macOS 11 or later:</b> open <b>N-audio-Control-0.2.0.dmg</b> and double-click <b>Install N-audio Control.pkg</b>.
       On the <b>Customize</b> step all parts are selected: the Application and the CLAP, VST3, Audio Unit and AAX plugins.
       Untick the ones you do not need.</li>
-      <li><b>Windows 10 or 11, 64-bit:</b> run <b>N-audio-Control-0.1.0-Windows-x64-Setup.exe</b> (also offered in a zip).
+      <li><b>Windows 10 or 11, 64-bit:</b> run <b>N-audio-Control-0.2.0-Windows-x64-Setup.exe</b> (also offered in a zip).
       It is not code-signed: if SmartScreen shows <b>Windows protected your PC</b>, click <b>More info</b>, then <b>Run anyway</b>.
       Parts: the program and the VST3 and CLAP plugins (no AAX or Audio Unit on Windows).</li>
       <li>Restart your DAW, or let it rescan its plugins.</li>
@@ -99,7 +99,7 @@ ol.legend { font-size: 7.8pt; grid-template-columns: repeat(4, 1fr); gap: .2mm 4
     once a day. Untick <b>Check for updates</b> in SETUP to switch it off.</p>
   </div></div>
 
-  <div class="foot"><span>N-audio Control 0.1.0 &middot; hillsidestudio.io</span><span>1 / 2</span></div>
+  <div class="foot"><span>N-audio Control 0.2.0 &middot; hillsidestudio.io</span><span>1 / 2</span></div>
 </section>
 
 <section class="page">
@@ -153,8 +153,8 @@ ol.legend { font-size: 7.8pt; grid-template-columns: repeat(4, 1fr); gap: .2mm 4
     <h2>Use it in your DAW</h2>
     <p>Insert N-audio Control (CLAP or VST3; on macOS also Audio Unit or AAX) on any mono or stereo track and open its window. It shows the same
     panel. The plugin passes the audio through unchanged and sends MIDI to the port chosen in SETUP, so no MIDI routing is
-    needed in the DAW. The session stores the model and the preset slot; opening the session sends nothing. The app and all plugin
-    windows share the presets, names and settings.</p>
+    needed in the DAW. The session stores the model and the preset slot; opening the session sends nothing. All windows share the presets
+    and settings, but only one sends at a time: the others show <span class="disp">ALREADY OPEN</span>. Click such a display to take over.</p>
   </div></div>
 
   <div class="trouble">

@@ -24,8 +24,15 @@ sends the MIDI messages to the switcher. A PRESETS unit below the switcher keeps
   them there.
 - When the app refuses an action or cannot send, the display says why for 2.5 seconds.
 - Starting the app, switching the model or opening a DAW session sends nothing.
+- Only one window is active at a time: the app or one plugin window, in any host. The others show ALREADY OPEN and
+  where the active one is, and send nothing. A click on the display of a waiting window makes it the active one.
 - When a newer version is released, a notice with a download link appears on the switcher. The check can be switched
   off in SETUP; the User Manual lists exactly what it sends.
+
+## What's new
+
+Version 0.2.0 makes one window the active one, lets you take over with a click, and uses much less processor time and
+memory. The details are in [CHANGELOG.md](CHANGELOG.md).
 
 ## Download
 
